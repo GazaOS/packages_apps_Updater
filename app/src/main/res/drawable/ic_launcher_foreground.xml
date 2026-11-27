@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-     SPDX-FileCopyrightText: The LineageOS Project
+     Copyright (C) 2026 GazaOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
@@ -9,26 +9,33 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-  <group>
-    <clip-path
-        android:pathData="M0,0h108v108h-108z"/>
-    <path
-        android:pathData="M108,0H0V108H108V0ZM42,30C39.791,30 38,31.791 38,34V74C38,76.209 39.791,78 42,78H66C68.209,78 70,76.209 70,74V34C70,31.791 68.209,30 66,30H42Z"
-        android:fillColor="#2A3232"
-        android:fillType="evenOdd"/>
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.62"
+        android:scaleY="0.62">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M54,18C34.12,18 18,34.12 18,54C18,73.88 34.12,90 54,90C70.76,90 84.82,78.52 88.76,63L89.76,58.5L56.25,58.5L56.25,67.5L76.72,67.5C72.45,75.49 63.9,80.78 54,80.78C39.15,80.78 27.22,68.85 27.22,54C27.22,39.15 39.15,27.22 54,27.22C63.11,27.22 71.21,31.72 76.05,38.7L83.81,33.3C77.18,23.96 66.26,18 54,18Z"/>
+        <path
+            android:fillColor="#FF34D399"
+            android:pathData="M54,40.5L64.12,50.62L54,60.75L43.88,50.62Z"/>
+        <path
+            android:fillColor="#FF34D399"
+            android:pathData="M79.88,42.75m-3.94,0a3.94,3.94 0,1 1,7.88 0a3.94,3.94 0,1 1,-7.88 0"/>
+    </group>
     <path
         android:pathData="M28.54,28.54m-72,0a72,72 0,1 1,144 0a72,72 0,1 1,-144 0"
-        android:fillAlpha="0.6">
-      <aapt:attr name="android:fillColor">
-        <gradient 
-            android:gradientRadius="72"
-            android:centerX="28.54"
-            android:centerY="28.54"
-            android:type="radial">
-          <item android:offset="0" android:color="#19FFFFFF"/>
-          <item android:offset="1" android:color="#00FFFFFF"/>
-        </gradient>
-      </aapt:attr>
+        android:fillAlpha="0.55">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:gradientRadius="72"
+                android:centerX="28.54"
+                android:centerY="28.54"
+                android:type="radial">
+                <item android:offset="0" android:color="#19FFFFFF"/>
+                <item android:offset="1" android:color="#00FFFFFF"/>
+            </gradient>
+        </aapt:attr>
     </path>
-  </group>
 </vector>

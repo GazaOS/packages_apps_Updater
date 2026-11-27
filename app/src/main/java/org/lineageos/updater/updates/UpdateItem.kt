@@ -335,7 +335,7 @@ private fun UpdateItemIdleCollapsedPreview() {
                 UpdateItemState(
                     downloadId = "preview",
                     buildDate = "Apr 27",
-                    buildVersion = "Lunaris AOSP 3.12",
+                    buildVersion = "GazaOS 16.2",
                     status = "",
                     isLocal = false,
                     fileSize = "1.1 GB",
@@ -365,7 +365,7 @@ private fun UpdateItemIdleExpandedPreview() {
                 UpdateItemState(
                     downloadId = "preview",
                     buildDate = "Apr 27",
-                    buildVersion = "Lunaris AOSP 3.12",
+                    buildVersion = "GazaOS 16.2",
                     status = "",
                     isLocal = false,
                     fileSize = "1.1 GB",
@@ -392,7 +392,7 @@ private fun UpdateItemDownloadingPreview() {
                 UpdateItemState(
                     downloadId = "preview",
                     buildDate = "Apr 27",
-                    buildVersion = "Lunaris AOSP 3.12",
+                    buildVersion = "GazaOS 16.2",
                     status = "Downloading",
                     isLocal = false,
                     fileSize = "1.1 GB",

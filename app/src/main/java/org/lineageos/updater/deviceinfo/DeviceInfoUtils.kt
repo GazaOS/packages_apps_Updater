@@ -12,13 +12,17 @@ import com.android.settingslib.DeviceInfoUtils as SettingsLibDeviceInfoUtils
 object DeviceInfoUtils : SettingsLibDeviceInfoUtils() {
 
     private const val PROP_AB_DEVICE = "ro.build.ab_update"
-    private const val PROP_ALLOW_MAJOR_UPGRADES = "lunaris.updater.allow_major_upgrades"
+    private const val PROP_ALLOW_MAJOR_UPGRADES = "gazaos.updater.allow_major_upgrades"
+    private const val PROP_ALLOW_MAJOR_UPGRADES_LEGACY = "lunaris.updater.allow_major_upgrades"
     private const val PROP_BUILD_DATE = "ro.build.date.utc"
-    private const val PROP_BUILD_VERSION = "ro.lunaris.build.version"
-    private const val PROP_DEVICE = "ro.lunaris.device"
+    private const val PROP_BUILD_VERSION = "ro.gazaos.build.version"
+    private const val PROP_BUILD_VERSION_LEGACY = "ro.lunaris.build.version"
+    private const val PROP_DEVICE = "ro.gazaos.device"
+    private const val PROP_DEVICE_LEGACY = "ro.lunaris.device"
     private const val PROP_NEXT_DEVICE = "ro.updater.next_device"
     private const val PROP_PRODUCT_NAME = "ro.product.name"
-    private const val PROP_UPDATER_ALLOW_DOWNGRADING = "lunaris.updater.allow_downgrading"
+    private const val PROP_UPDATER_ALLOW_DOWNGRADING = "gazaos.updater.allow_downgrading"
+    private const val PROP_UPDATER_ALLOW_DOWNGRADING_LEGACY = "lunaris.updater.allow_downgrading"
     private const val PROP_UPDATE_RECOVERY = "persist.vendor.recovery_update"
 
     // Read-only
@@ -32,10 +36,15 @@ object DeviceInfoUtils : SettingsLibDeviceInfoUtils() {
     val buildDateTimestamp: Long = SystemProperties.getLong(PROP_BUILD_DATE, 0)
 
     @JvmStatic
-    val buildVersion: String = SystemProperties.get(PROP_BUILD_VERSION, "")
+    val buildVersion: String =
+        SystemProperties.get(PROP_BUILD_VERSION)
+            .ifBlank { SystemProperties.get(PROP_BUILD_VERSION_LEGACY, "") }
 
     @JvmStatic
-    val device: String = SystemProperties.get(PROP_NEXT_DEVICE, SystemProperties.get(PROP_DEVICE))
+    val device: String =
+        SystemProperties.get(PROP_NEXT_DEVICE)
+            .ifBlank { SystemProperties.get(PROP_DEVICE) }
+            .ifBlank { SystemProperties.get(PROP_DEVICE_LEGACY, "") }
 
     @JvmStatic
     val productName: String = SystemProperties.get(PROP_PRODUCT_NAME, "")
@@ -46,11 +55,19 @@ object DeviceInfoUtils : SettingsLibDeviceInfoUtils() {
     // Mutable at runtime
     @JvmStatic
     val isDowngradingAllowed: Boolean
-        get() = SystemProperties.getBoolean(PROP_UPDATER_ALLOW_DOWNGRADING, false)
+        get() =
+            SystemProperties.getBoolean(
+                PROP_UPDATER_ALLOW_DOWNGRADING,
+                SystemProperties.getBoolean(PROP_UPDATER_ALLOW_DOWNGRADING_LEGACY, false),
+            )
 
     @JvmStatic
     val isMajorUpdateAllowed: Boolean
-        get() = SystemProperties.getBoolean(PROP_ALLOW_MAJOR_UPGRADES, false)
+        get() =
+            SystemProperties.getBoolean(
+                PROP_ALLOW_MAJOR_UPGRADES,
+                SystemProperties.getBoolean(PROP_ALLOW_MAJOR_UPGRADES_LEGACY, false),
+            )
 
     @JvmStatic
     var isRecoveryUpdateEnabled: Boolean
